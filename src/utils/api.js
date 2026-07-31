@@ -1,7 +1,9 @@
 import axios from 'axios';
 
+const BACKEND_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+
 const api = axios.create({
-    baseURL: '/api',
+    baseURL: `${BACKEND_URL}/api`,
     timeout: 120000
 });
 
@@ -39,8 +41,9 @@ export const clearHistory = async () => {
     return res.data;
 };
 
-export const getDownloadUrl = (filename) => `/api/download/${filename}`;
-export const getZipUrl = (filename) => `/api/download-zip/${filename}`;
+export const getDownloadUrl = (filename) => `${BACKEND_URL}/api/download/${filename}`;
+export const getZipUrl = (filename) => `${BACKEND_URL}/api/download-zip/${filename}`;
+
 export const sendBatchEmail = async (email, results, template) => {
     const res = await api.post('/email', { email, results, template });
     return res.data;
