@@ -1,11 +1,11 @@
 {
     "services": {
         "frontend": {
-            "root": "manuscriptai-v2",
+            "root": ".",
             "framework": "vite"
         },
         "backend": {
-            "root": "manuscriptai-v2/backend"
+            "root": "backend"
         }
     },
     "rewrites": [
